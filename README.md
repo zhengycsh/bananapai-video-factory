@@ -1,15 +1,20 @@
 # bananapai-video-factory
 
-> **9:16 竖屏真 2K（`1440×2560`）电影感短视频分镜工厂（Skill ID: `cinema-video-factory` · v1.0.0 · 脱敏开源 MIT 版）**
+> **9:16 竖屏真 2K（`1440×2560`）电影感短视频工厂（Skill ID: `cinema-video-factory` · v1.2.0 · 脱敏开源 MIT 版）**
 >
-> **零版权音频 · 零个人隐私 · 永久禁用 `cinetic` · 两段式 JSON 驱动 · 微信视频号防遮挡黄金安全区硬检。**
+> **零版权音频 · 零个人隐私 · 永久禁用 `cinetic` · 两段式 JSON 驱动 · 28 张配方卡静态图鉴 · 词锁对齐 · 剪映草稿轨道规划 · 协议硬拦截闸门。**
 
-## 包含能力
+![28 张纯净脱敏配方卡图鉴预览](docs/gallery_preview.png)
 
-1. **`topic_spec.schema.json` + `topic_spec.example.json`**：把任意口播稿拆成机器可校验的分镜蓝本（支持 A/B/C/D 四结构动态轮换 + Whisper 字级 `cue_keyword` 对齐槽位 + `≤4.0s` 镜头上限）。
-2. **`validate_video_spec.py`（零依赖硬门禁）**：自动拦截 `16:9` 横屏、视频号遮挡区越界、缺少 Frame-0 封面、异常加速语速（`speed != 1.0`）、连续正弦波嗡鸣底噪配置、以及 `cinetic` 等禁用引用。
-3. **`gen_transient_sfx.py`（零依赖纯数学 WAV 合成器）**：不用任何第三方或提取音频，纯 Python 标准库生成 **4 款干净短促电影瞬态音效**（`cinema_drop.wav`、`ui_tick.wav`、`whoosh_burst.wav`、`paper_snap.wav`），衰减包络干净利落、**绝对无连续低频嗡嗡电流底噪**。
-4. **`cards_catalog.json`**：28 张经过脱敏整理的垂直视觉配方卡语义目录（开场/数据/对比/因果/地图/收口），供大模型按口播语义精准选卡，零 PPT 堆框。
+## 包含能力（6 个原创零依赖脚本 + 图鉴 + 单测 CI）
+
+1. **`topic_spec.schema.json` + `topic_spec.example.json`**：两段式导演 JSON 蓝本（A/B/C/D 四结构轮换 + `cue_keyword` 词锁 + `≤4.0s` 镜头上限）。
+2. **`scripts/validate_video_spec.py`**：自动拦截 `16:9` 横屏、视频号遮挡区越界、缺 Frame-0 封面、`speed != 1.0`、连续正弦嗡鸣与 `cinetic`。
+3. **`scripts/word_lock_align.py`**：把 Whisper 词级时间戳（`words[]`）对齐为 `0–1` 帧精准 `timeline.json`（零盲均分）。
+4. **`scripts/gen_transient_sfx.py`**：纯 Python 数学合成 **4 枚零版权短瞬态 WAV 音效**（`0.07–0.46s`，无连续低频嗡嗡底噪）。
+5. **`scripts/export_jianying_plan.py`**：导出对接 [`GuanYixuan/pyJianYingDraft`](https://github.com/GuanYixuan/pyJianYingDraft)（Apache-2.0）的原生剪映草稿轨道规划 JSON。
+6. **`scripts/gate_licenses.py` + `scripts/build_attribution.py`**：硬拦截 `cinetic` / PolyForm / 未授权提取音频，并自动生成逐文件 `ATTRIBUTION.md`。
+7. **`gallery/index.html`**：纯白极简交互配方卡图鉴（分类筛选 + 实时搜索）。
 
 ## 快速开始
 

@@ -7,5 +7,7 @@ dist/
 *.wav
 *.mp4
 *.mov
+*.png
+!docs/*.png
 *.local.json
 .env
