@@ -1,0 +1,15 @@
+{
+  "name": "bananapai-video-factory-remotion-starter",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Optional Remotion starter dependencies for templates/*.tsx (9:16 1440x2560 vertical explainer)",
+  "scripts": {
+    "studio": "remotion studio",
+    "render": "remotion render MasterVideo out/final_2k.mp4"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.0"
+  }
+}
