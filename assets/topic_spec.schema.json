@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "bananapai-video-factory Topic Spec",
+  "type": "object",
+  "required": ["project_id", "title", "aspect", "width", "height", "fps", "structure", "frame0_cover", "audio", "safe_zone", "segments"],
+  "properties": {
+    "project_id": { "type": "string" },
+    "title": { "type": "string" },
+    "aspect": { "type": "string", "const": "9:16" },
+    "width": { "type": "integer", "minimum": 1080 },
+    "height": { "type": "integer", "minimum": 1920 },
+    "fps": { "type": "integer", "enum": [30, 60] },
+    "structure": { "type": "string", "enum": ["A", "B", "C", "D"] },
+    "engine_libs": { "type": "array", "items": { "type": "string" } },
+    "frame0_cover": {
+      "type": "object",
+      "required": ["enabled", "headline"],
+      "properties": {
+        "enabled": { "type": "boolean" },
+        "headline": { "type": "string" },
+        "subline": { "type": "string" }
+      }
+    },
+    "audio": {
+      "type": "object",
+      "required": ["speed", "gap_seconds", "target_lufs", "continuous_sine_hum"],
+      "properties": {
+        "speed": { "type": "number" },
+        "gap_seconds": { "type": "number" },
+        "target_lufs": { "type": "number" },
+        "continuous_sine_hum": { "type": "boolean" }
+      }
+    },
+    "safe_zone": {
+      "type": "object",
+      "required": ["top_avoid_px", "bottom_avoid_px", "right_avoid_x_px", "subtitle_top_px", "card_top_px", "card_bottom_px"],
+      "properties": {
+        "top_avoid_px": { "type": "integer" },
+        "bottom_avoid_px": { "type": "integer" },
+        "right_avoid_x_px": { "type": "integer" },
+        "subtitle_top_px": { "type": "integer" },
+        "card_top_px": { "type": "integer" },
+        "card_bottom_px": { "type": "integer" }
+      }
+    },
+    "segments": {
+      "type": "array",
+      "minItems": 4,
+      "items": {
+        "type": "object",
+        "required": ["id", "card_type", "duration_sec", "narration", "cue_keyword"],
+        "properties": {
+          "id": { "type": "string" },
+          "card_type": { "type": "string" },
+          "duration_sec": { "type": "number" },
+          "is_broll_only": { "type": "boolean" },
+          "narration": { "type": "string" },
+          "cue_keyword": { "type": "string" },
+          "sfx": { "type": "string" }
+        }
+      }
+    }
+  }
+}

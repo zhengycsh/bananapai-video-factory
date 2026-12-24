@@ -1,0 +1,85 @@
+{
+  "project_id": "demo_ai_subscription_2k",
+  "title": "别再乱买AI会员了：3步省下八成重复订阅费",
+  "aspect": "9:16",
+  "width": 1440,
+  "height": 2560,
+  "fps": 30,
+  "structure": "A",
+  "engine_libs": ["remotion", "faster-whisper", "ffmpeg"],
+  "frame0_cover": {
+    "enabled": true,
+    "headline": "别再乱买 AI 会员",
+    "subline": "3 步查清你的重复扣费"
+  },
+  "audio": {
+    "speed": 1.0,
+    "gap_seconds": 0.58,
+    "target_lufs": -16.0,
+    "continuous_sine_hum": false
+  },
+  "safe_zone": {
+    "top_avoid_px": 152,
+    "bottom_avoid_px": 1515,
+    "right_avoid_x_px": 930,
+    "subtitle_top_px": 1372,
+    "card_top_px": 254,
+    "card_bottom_px": 1332
+  },
+  "segments": [
+    {
+      "id": "s01",
+      "card_type": "typewriter_opener",
+      "duration_sec": 2.4,
+      "is_broll_only": false,
+      "narration": "翻完今年的扣费账单我人傻了：光 AI 会员费，一半根本没打开过五次。",
+      "cue_keyword": "扣费账单",
+      "sfx": "whoosh_burst"
+    },
+    {
+      "id": "s02",
+      "card_type": "big_number",
+      "duration_sec": 2.8,
+      "is_broll_only": false,
+      "narration": "其实普通人日常九成需求，一个免费顺手工具就够用。",
+      "cue_keyword": "九成需求",
+      "sfx": "cinema_drop"
+    },
+    {
+      "id": "s03",
+      "card_type": "cross_out",
+      "duration_sec": 3.4,
+      "is_broll_only": false,
+      "narration": "别再看见热搜就开年卡，写字做图查资料各交一份钱。",
+      "cue_keyword": "开年卡",
+      "sfx": "ui_tick"
+    },
+    {
+      "id": "s04",
+      "card_type": "broll_side_word",
+      "duration_sec": 3.2,
+      "is_broll_only": true,
+      "narration": "今晚先打开订阅管理，把过去三十天没用满五次的直接关掉。",
+      "cue_keyword": "订阅管理",
+      "sfx": "paper_snap"
+    },
+    {
+      "id": "s05",
+      "card_type": "bento_checklist",
+      "duration_sec": 3.6,
+      "is_broll_only": false,
+      "narration": "只留三个掏钱信号：真省时间、直接赚钱、免费额度天天撞墙。",
+      "cue_keyword": "三个掏钱信号",
+      "sfx": "ui_tick"
+    },
+    {
+      "id": "s06",
+      "card_type": "quote_draw",
+      "duration_sec": 3.1,
+      "is_broll_only": false,
+      "narration": "少收藏十个新网站，把顺手的那一个用透，才叫真省事。",
+      "cue_keyword": "用透",
+      "sfx": "paper_snap"
+    }
+  ]
+}
