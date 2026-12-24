@@ -1,6 +1,6 @@
 # bananapai-video-factory
 
-> **9:16 竖屏真 2K（`1440×2560`）电影感短视频工厂（Skill ID: `cinema-video-factory` · v1.2.0 · 脱敏开源 MIT 版）**
+> **9:16 竖屏真 2K（`1440×2560`）电影感短视频工厂（Skill ID: `cinema-video-factory` · v1.5.0 · 脱敏开源 MIT 版）**
 >
 > **零版权音频 · 零个人隐私 · 永久禁用 `cinetic` · 两段式 JSON 驱动 · 28 张配方卡静态图鉴 · 词锁对齐 · 剪映草稿轨道规划 · 协议硬拦截闸门。**
 
@@ -14,7 +14,10 @@
 4. **`scripts/gen_transient_sfx.py`**：纯 Python 数学合成 **4 枚零版权短瞬态 WAV 音效**（`0.07–0.46s`，无连续低频嗡嗡底噪）。
 5. **`scripts/export_jianying_plan.py`**：导出对接 [`GuanYixuan/pyJianYingDraft`](https://github.com/GuanYixuan/pyJianYingDraft)（Apache-2.0）的原生剪映草稿轨道规划 JSON。
 6. **`scripts/gate_licenses.py` + `scripts/build_attribution.py`**：硬拦截 `cinetic` / PolyForm / 未授权提取音频，并自动生成逐文件 `ATTRIBUTION.md`。
-7. **`gallery/index.html`**：纯白极简交互配方卡图鉴（分类筛选 + 实时搜索）。
+7. **`scripts/safe_zone_overlay.py`**：零依赖生成精确 `1440×2560` 微信视频号防遮挡安全区透明遮罩 PNG。
+8. **`scripts/clean_audio_mix.py`**：封装 FFmpeg `highpass>=80Hz` + ducking + `-16.0 LUFS` 混音并导出 `0–15s` 试听片。
+9. **`templates/VerticalSafeZone.tsx`**：即插即用 Remotion `9:16` 真 2K 安全区与 Frame-0 封面壳组件。
+10. **`gallery/index.html`**：纯白极简交互 28 卡配方图鉴（含 `timing_range_sec`、`easing`、`input_props`、`anti_pattern` 完整字段）。
 
 ## 快速开始
 

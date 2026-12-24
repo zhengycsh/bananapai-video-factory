@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""gen_transient_sfx.py — 零依赖、100% 原创纯数学短瞬态电影音效合成器
+"""gen_transient_sfx.py — v1.5 零依赖、8 枚原创纯数学短瞬态电影音效合成器 + 无嗡鸣自检
 
 特点：
-- 仅使用 Python 标准库 (math/random/struct/wave)，零版权风险、零第三方音频依赖
-- 全部音效严格采用短促瞬态衰减包络（0.08s–0.48s）+ 高通平滑，绝对杜绝连续 50–120Hz 正弦波嗡嗡电流底噪
+- 仅用 Python 标准库 (math/random/struct/wave)，零版权风险
+- 8 枚常用瞬态 cue：cinema_drop / ui_tick / whoosh_burst / paper_snap / sub_thump / soft_rise / alert_ping / shutter_click
+- 内置 verify_clean_transient()：校验直流偏移 <0.02 且尾部 15% RMS 迅速衰减，杜绝连续 50–120Hz 嗡嗡底噪
 """
 
 from __future__ import annotations
@@ -15,7 +16,7 @@ import random
 import struct
 import wave
 from pathlib import Path
-from typing import List
+from typing import Dict, List
 
 SR = 48000
 
@@ -40,22 +41,26 @@ def highpass_one_pole(samples: List[float], cutoff_hz: float = 95.0) -> List[flo
     dt = 1.0 / SR
     alpha = rc / (rc + dt)
     out = [0.0] * len(samples)
-    prev_x = 0.0
-    prev_y = 0.0
+    px = py = 0.0
     for i, x in enumerate(samples):
-        y = alpha * (prev_y + x - prev_x)
+        y = alpha * (py + x - px)
         out[i] = y
-        prev_x = x
-        prev_y = y
+        px, py = x, y
     return out
 
 
+def verify_clean_transient(samples: List[float], max_dur_sec: float = 0.8) -> dict:
+    dur = len(samples) / SR
+    mean_dc = abs(sum(samples) / max(1, len(samples)))
+    peak = max((abs(x) for x in samples), default=0.0) or 1.0
+    tail_n = max(1, int(len(samples) * 0.15))
+    tail_rms = math.sqrt(sum(x * x for x in samples[-tail_n:]) / tail_n) / peak
+    ok = dur <= max_dur_sec and mean_dc < 0.02 and tail_rms < 0.25
+    return {"ok": ok, "dur_sec": round(dur, 3), "dc_offset": round(mean_dc, 5), "tail_rms_ratio": round(tail_rms, 4)}
+
+
 def synth_cinema_drop() -> List[float]:
-    """Short 0.46s clean cinema pitch-drop impact (135Hz -> 48Hz, zero sustained hum)."""
-    n = int(SR * 0.46)
-    phase = 0.0
-    out = []
-    rng = random.Random(42)
+    n, phase, rng, out = int(SR * 0.46), 0.0, random.Random(42), []
     for i in range(n):
         t = i / SR
         freq = 48.0 + (135.0 - 48.0) * math.exp(-t * 11.0)
@@ -66,67 +71,101 @@ def synth_cinema_drop() -> List[float]:
     return highpass_one_pole(out, 40.0)
 
 
+def synth_sub_thump() -> List[float]:
+    n, phase, out = int(SR * 0.28), 0.0, []
+    for i in range(n):
+        t = i / SR
+        freq = 56.0 + 74.0 * math.exp(-t * 18.0)
+        phase += 2.0 * math.pi * freq / SR
+        env = math.sin(min(1.0, t / 0.004) * math.pi * 0.5) * math.exp(-t * 13.0)
+        out.append(math.sin(phase) * env)
+    return highpass_one_pole(out, 45.0)
+
+
 def synth_ui_tick() -> List[float]:
-    """Crisp 0.07s mechanical tick for checklist / comparison reveals."""
-    n = int(SR * 0.07)
-    out = []
+    n, out = int(SR * 0.07), []
     for i in range(n):
         t = i / SR
         env = math.exp(-t * 90.0)
-        val = 0.7 * math.sin(2.0 * math.pi * 1650.0 * t) + 0.3 * math.sin(2.0 * math.pi * 3100.0 * t)
-        out.append(val * env)
+        out.append((0.7 * math.sin(2.0 * math.pi * 1650.0 * t) + 0.3 * math.sin(2.0 * math.pi * 3100.0 * t)) * env)
     return highpass_one_pole(out, 200.0)
 
 
-def synth_whoosh_burst() -> List[float]:
-    """Airy 0.32s band-limited filtered noise whoosh for card transitions."""
-    n = int(SR * 0.32)
-    rng = random.Random(7)
-    raw = [rng.uniform(-1.0, 1.0) for _ in range(n)]
-    out = []
-    lp = 0.0
-    for i, x in enumerate(raw):
+def synth_alert_ping() -> List[float]:
+    n, out = int(SR * 0.24), []
+    for i in range(n):
         t = i / SR
-        progress = t / 0.32
-        alpha = 0.04 + 0.22 * math.sin(progress * math.pi)
-        lp = lp + alpha * (x - lp)
-        env = (math.sin(progress * math.pi)) ** 1.6
-        out.append(lp * env)
+        env = math.sin(min(1.0, t / 0.005) * math.pi * 0.5) * math.exp(-t * 17.0)
+        out.append((0.65 * math.sin(2.0 * math.pi * 1180.0 * t) + 0.35 * math.sin(2.0 * math.pi * 1770.0 * t)) * env)
+    return highpass_one_pole(out, 300.0)
+
+
+def synth_whoosh_burst() -> List[float]:
+    n, rng, lp, out = int(SR * 0.32), random.Random(7), 0.0, []
+    for i in range(n):
+        p = i / n
+        lp = lp + (0.04 + 0.22 * math.sin(p * math.pi)) * (rng.uniform(-1.0, 1.0) - lp)
+        out.append(lp * (math.sin(p * math.pi) ** 1.6))
     return highpass_one_pole(out, 180.0)
 
 
+def synth_soft_rise() -> List[float]:
+    n, rng, lp, out = int(SR * 0.42), random.Random(19), 0.0, []
+    for i in range(n):
+        p = i / n
+        lp = lp + (0.03 + 0.35 * p * p) * (rng.uniform(-1.0, 1.0) - lp)
+        env = (p ** 1.4) * (max(0.0, (1.0 - p) / 0.28) ** 1.4 if p > 0.72 else 1.0)
+        out.append(lp * env)
+    return highpass_one_pole(out, 220.0)
+
+
 def synth_paper_snap() -> List[float]:
-    """Clean 0.14s tactile paper-card slide/snap cue."""
-    n = int(SR * 0.14)
-    rng = random.Random(99)
-    out = []
-    prev = 0.0
+    n, rng, prev, out = int(SR * 0.14), random.Random(99), 0.0, []
     for i in range(n):
         t = i / SR
-        noise = rng.uniform(-1.0, 1.0)
-        hp = noise - 0.82 * prev
-        prev = noise
+        x = rng.uniform(-1.0, 1.0)
+        hp = x - 0.82 * prev
+        prev = x
         env = math.sin(min(1.0, t / 0.012) * math.pi * 0.5) * math.exp(-t * 28.0)
         out.append(hp * env)
     return highpass_one_pole(out, 450.0)
 
 
+def synth_shutter_click() -> List[float]:
+    n, rng, out = int(SR * 0.09), random.Random(73), []
+    for i in range(n):
+        t = i / SR
+        burst1 = rng.uniform(-1.0, 1.0) * math.exp(-t * 160.0)
+        burst2 = rng.uniform(-0.8, 0.8) * math.exp(-max(0.0, t - 0.032) * 190.0) if t >= 0.032 else 0.0
+        out.append(burst1 + burst2)
+    return highpass_one_pole(out, 600.0)
+
+
+def generate_bank() -> Dict[str, List[float]]:
+    return {
+        "cinema_drop.wav": synth_cinema_drop(),
+        "sub_thump.wav": synth_sub_thump(),
+        "ui_tick.wav": synth_ui_tick(),
+        "alert_ping.wav": synth_alert_ping(),
+        "whoosh_burst.wav": synth_whoosh_burst(),
+        "soft_rise.wav": synth_soft_rise(),
+        "paper_snap.wav": synth_paper_snap(),
+        "shutter_click.wav": synth_shutter_click(),
+    }
+
+
 def main() -> int:
-    ap = argparse.ArgumentParser(description="生成 4 枚 100% 原创零版权短瞬态电影 WAV 音效")
+    ap = argparse.ArgumentParser(description="生成 8 枚 100% 原创零版权短瞬态电影 WAV 音效")
     ap.add_argument("--out-dir", default="./sfx_out", help="输出目录")
     args = ap.parse_args()
 
     out_dir = Path(args.out_dir)
-    bank = {
-        "cinema_drop.wav": synth_cinema_drop(),
-        "ui_tick.wav": synth_ui_tick(),
-        "whoosh_burst.wav": synth_whoosh_burst(),
-        "paper_snap.wav": synth_paper_snap(),
-    }
-    for name, samples in bank.items():
+    for name, samples in generate_bank().items():
+        chk = verify_clean_transient(samples)
         p = out_dir / name
         write_wav(p, samples)
-        print(f"[SFX] {p} | {len(samples) / SR:.2f}s | {p.stat().st_size} B | clean transient (no hum)")
+        status = "OK" if chk["ok"] else "WARN"
+        print(f"[SFX:{status}] {p} | {chk['dur_sec']:.2f}s | tail_rms={chk['tail_rms_ratio']} | dc={chk['dc_offset']}")
     return 0
 
 
