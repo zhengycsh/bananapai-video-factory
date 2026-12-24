@@ -1,0 +1,13 @@
+{
+  "language": "zh",
+  "source": "synthetic_sample_for_offline_tests",
+  "words": [
+    {"word": "昨晚", "start": 0.0, "end": 0.35},
+    {"word": "扣费账单", "start": 0.9, "end": 1.6},
+    {"word": "九成需求", "start": 3.5, "end": 4.2},
+    {"word": "其实", "start": 4.3, "end": 4.65},
+    {"word": "一个", "start": 4.7, "end": 5.0},
+    {"word": "免费主力", "start": 5.1, "end": 5.8},
+    {"word": "就够", "start": 5.9, "end": 6.4}
+  ]
+}

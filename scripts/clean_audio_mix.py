@@ -58,6 +58,8 @@ def main() -> int:
     args = ap.parse_args()
 
     cmd = build_ffmpeg_cmd(args.voice, args.bgm, args.output, target_lufs=args.target_lufs)
+    if not (-17.0 <= args.target_lufs <= -15.0):
+        print(f"[WARN] 目标响度 {args.target_lufs} LUFS 超出短视频常用区间 [-17.0, -15.0] LUFS")
     if args.dry_run:
         print(" ".join(cmd))
         return 0

@@ -1,19 +1,32 @@
 {
   "name": "cinema-video-factory",
-  "display_name": "9:16 真 2K 电影感竖屏短视频工厂（脱敏开源版）",
-  "version": "2.0.0",
-  "description": "面向知识/科技/商业拆解的 9:16 竖屏 2K（1440×2560）视频分镜与声场质检 Skill：两段式导演 JSON 蓝本、微信视频号防遮挡黄金安全区、Frame-0 封面铁律、A/B/C/D 四结构轮换、零连续正弦嗡鸣规范、永久禁用 cinetic，内置零依赖 spec 校验器与纯数学短瞬态 SFX 合成器（MIT 协议，零版权音频）。",
+  "display_name": "9:16 真 2K 竖屏知识短视频工厂（bananapai-video-factory）",
+  "version": "3.0.0",
+  "description": "面向知识、科技与商业拆解的 9:16 真 2K（1440×2560）短视频分镜、动效配方卡与纯净声场质检 Skill：50 张中性语义配方卡 + 零配额上下文路由器、Natural Earth 110m 公共领域 3D 矢量世界地图、8 枚零版权数学瞬态 SFX + Freesound CC0 零密钥检索器、Whisper 词锁时间轴与 SRT 导出、FFmpeg 黑帧/响度质检闸门、纯白可检索动态预览图鉴与协议合规自检闸门。MIT 协议。",
   "license": "MIT",
   "author": "zhengycsh",
   "homepage": "https://github.com/zhengycsh/bananapai-video-factory",
-  "triggers": ["2K竖屏视频", "短视频分镜", "视频号安全区", "topic_spec", "合成电影音效", "cinema-video-factory"],
-  "tags": ["短视频", "9:16", "2K", "Remotion", "分镜", "SFX", "视频号"],
+  "triggers": [
+    "2K竖屏视频",
+    "短视频分镜",
+    "视频号安全区",
+    "配方卡",
+    "3D世界地图",
+    "词锁字幕",
+    "合成电影音效",
+    "cinema-video-factory"
+  ],
+  "tags": ["短视频", "9:16", "2K", "Remotion", "分镜", "TopoJSON", "SFX", "SRT", "视频号"],
   "permissions": {
     "filesystem": "workspace_only",
-    "network": "none",
+    "network": "optional_freesound_cc0",
     "shell": "python_local_script"
   },
   "dependencies": {
-    "python": ">=3.9"
+    "python": ">=3.9",
+    "optional": [
+      "ffmpeg (for clean_audio_mix.py and video_qa_gate.py)",
+      "playwright (for gallery GIF previews / Remotion frames)"
+    ]
   }
 }

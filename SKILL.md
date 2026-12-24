@@ -1,35 +1,35 @@
 ---
 name: cinema-video-factory
-description: 面向科技/商业/认知拆解的 9:16 竖屏真 2K（1440×2560）短视频分镜规范、合规质检与零版权瞬态音效工具包（脱敏开源 MIT 版）。支持两段式导演 JSON、视频号防遮挡安全区校验、Frame-0 封面铁律、永久禁用 cinetic、零连续正弦底噪。当用户需要"写短视频分镜JSON"、"检查竖屏视频号安全区"、"生成干净电影瞬态音效"或规划 9:16 2K 代码渲染短视频时触发。
+description: 面向知识、科技与商业拆解的 9:16 竖屏真 2K（1440×2560）短视频分镜、动效配方卡与纯净声场质检 Skill（v3.0）。内置 50 张中性语义配方卡与零配额上下文路由器、Natural Earth 110m 公共领域 3D 矢量世界地图、8 枚纯数学瞬态 SFX 与 Freesound CC0 零密钥检索器、Whisper 词锁时间轴与智能断行 SRT 导出、视频号防遮挡安全区校验、FFmpeg 黑帧/响度质检闸门与协议自检闸门。不用于横屏 16:9 或生成未经核实的伪地图。
 ---
 
-# cinema-video-factory · 9:16 真 2K 电影感竖屏短视频工厂（开源脱敏版）
+# cinema-video-factory
 
-> **两段式哲学**：先由大模型把口播稿变成严格通过质检的 **`topic_spec.json`**，确认后再交给 Remotion / FFmpeg 静态高清素材 + 代码逐帧动画渲染成片。**严禁写死黑帧开局、严禁横屏、严禁连续低频嗡鸣电流声、永久禁用 `cinetic`。**
+让 AI 替你规划 9:16 竖屏真 2K 知识短视频时，不再塞满纯文字方框、不再乱画简笔假地图、也不再混入嗡嗡电流底噪。
 
-## 五条硬红线
+## 开工先过 6 条导演闸门
 
-1. **强制 `9:16` 竖屏（优先 `1440×2560` 真 2K）**：禁止生成 `16:9` 横屏成片；必须避开微信视频号顶部 `0–152px`、底部 `1515–1920px` 与右侧 `x > 930px`（逻辑 `1080×1920` 坐标）遮挡区。
-2. **第 0 帧即封面**：`frame0_cover.enabled` 必须为 `true`，含主视觉 + 醒目大字 + 干净留白，严禁黑帧或空场淡入。
-3. **永久禁用 `cinetic` + 版权干净**：严禁引用/克隆 `Leonxlnx/cinetic` 或夹带第三方未授权音效；短瞬态音效统一走 `scripts/gen_transient_sfx.py` 或用户自有 CC0 音库。
-4. **正常语速 + 零连续嗡鸣**：旁白保持 `speed=1.0` 与 `0.50–0.70s` 自然句间气口；**绝对禁止合成连续 `50–120Hz` 正弦波振荡底噪**；配乐使用干净真实器乐并混音至 `-16.0 LUFS`。
-5. **B-roll `≤ 4.0s` 硬上限 & 字级同步**：视觉卡片文字与口播实词 1:1 对齐，单段实拍空镜不超过 `4.0s`，靠正弦波快慢节奏防划走。
+详见 `references/director_gate.md`：只做 `9:16` 竖屏、第 0 帧即封面、守住微信视频号防遮挡安全区（`152 / 1515 / 930px`）、零硬性配额（无自然匹配回退 `broll_clean`）、零连续正弦嗡嗡底噪、交付前必过 `gate_licenses.py` 和 `video_qa_gate.py`。
 
-## 按需深读
+## 分类镜头规格（按需只读命中的一份）
 
-- 视频号防遮挡黄金安全区坐标 → `references/vertical_safe_zone.md`
-- A/B/C/D 四结构动态轮换与正弦波节奏 → `references/narrative_structures.md`
-- 声场与纯数学短瞬态 SFX 规范 → `references/audio_and_sfx_policy.md`
-- 28 张纯净脱敏配方卡目录 → `assets/cards_catalog.json`
+- 数据与档案拆解（7 张）：`references/shots/editorial_replica.md`
+- 3D 宏观与财经舞台（18 张，含真实矢量世界地图 `macro_3d_geo_map_pro`）：`references/shots/macro_3d.md`
+- 贸易与资金循环（6 张）：`references/shots/trade_balance.md`
+- 动态镜头与极简排版（19 张）：`references/shots/kinetic_editorial.md`
 
-## 标准执行流水线
+全量字段与触发词见 `assets/cards_registry.json`，双击打开 `gallery/index.html` 可直接看 6 张动态 GIF 预览并一键复制卡名。
 
-```bash
-# 1) 校验分镜蓝本 JSON（画幅 / 安全区 / Frame-0 / 禁用库 / B-roll <=4.0s / 语速 / 嗡鸣红线）
-python scripts/validate_video_spec.py assets/topic_spec.example.json
+## 标准流水线
 
-# 2) 生成 100% 原创零版权短瞬态 WAV 音效包（无连续低频嗡嗡电流声）
-python scripts/gen_transient_sfx.py --out-dir ./sfx_out
-```
+1. **语境选卡（零配额）**：`python scripts/card_router.py --file script.txt`
+2. **校验分镜与安全区**：`python scripts/validate_video_spec.py assets/topic_spec.example.json`
+3. **词锁时间轴 + SRT 字幕**：`python scripts/word_lock_align.py assets/topic_spec.example.json --timestamps assets/sample_whisper_words.json -o out/timeline.json --srt-out out/captions.srt`
+4. **合成干净瞬态 SFX（或检索 CC0）**：`python scripts/gen_transient_sfx.py --out-dir out/sfx` ／ `python scripts/sfx_source.py whoosh --offline-sample`
+5. **生成安全区遮罩与混音命令**：`python scripts/safe_zone_overlay.py -o out/safe_mask.png` ／ `python scripts/clean_audio_mix.py --voice v.wav --bgm b.mp3 --dry-run`
+6. **协议净室与成片质检**：`python scripts/gate_licenses.py .` ／ `python scripts/video_qa_gate.py out/final.mp4 --contact-sheet out/sheet.png`
 
-输出通过校验的 `topic_spec.json` 与 `sfx_out/*.wav` 后，即可直接接入你的 Remotion / HyperFrames / FFmpeg 渲染工程出片。
+## 边界
+
+- 本仓库只提供分镜、数据、组件骨架、音效合成与确定性质检工具，不包含第三方受限源码或版权音频。
+- 需要实际配音时，自行复制 `scripts/tts_adapter.example.py` 并通过环境变量填入你自己的凭据。

@@ -86,11 +86,43 @@ def build_timeline(spec: dict, words: Optional[List[dict]] = None) -> dict:
     }
 
 
+def _fmt_srt_ts(sec: float) -> str:
+    ms_total = max(0, int(round(sec * 1000)))
+    hrs, rem = divmod(ms_total, 3600000)
+    mins, rem = divmod(rem, 60000)
+    secs, ms = divmod(rem, 1000)
+    return f"{hrs:02d}:{mins:02d}:{secs:02d},{ms:03d}"
+
+
+def wrap_zh_subtitle(text: str, max_chars: int = 16) -> str:
+    t = text.strip()
+    if len(t) <= max_chars:
+        return t
+    mid = len(t) // 2
+    for i in range(max(4, mid - 4), min(len(t) - 3, mid + 5)):
+        if t[i] in "，、；：。！？ ":
+            return t[: i + 1].strip() + "\n" + t[i + 1 :].strip()
+    return t[:max_chars] + "\n" + t[max_chars:]
+
+
+def export_srt(timeline: dict, max_chars: int = 16) -> str:
+    blocks = []
+    for idx, sh in enumerate(timeline.get("shots") or [], start=1):
+        nar = str(sh.get("narration") or "").strip()
+        if not nar:
+            continue
+        st = float(sh.get("start_sec") or 0.0)
+        et = st + float(sh.get("duration_sec") or 2.0)
+        blocks.append(f"{idx}\n{_fmt_srt_ts(st)} --> {_fmt_srt_ts(et)}\n{wrap_zh_subtitle(nar, max_chars)}")
+    return "\n\n".join(blocks) + ("\n" if blocks else "")
+
+
 def main() -> int:
-    ap = argparse.ArgumentParser(description="将 topic_spec.json 与可选 Whisper words[] 对齐为 timeline.json")
+    ap = argparse.ArgumentParser(description="将 topic_spec.json 与可选 Whisper words[] 对齐为 timeline.json（可选导出 SRT）")
     ap.add_argument("spec", help="topic_spec.json 路径")
     ap.add_argument("--timestamps", default="", help="可选 Whisper 词级时间戳 JSON（含 words[]）")
     ap.add_argument("-o", "--output", default="out/timeline.json", help="输出 timeline.json 路径")
+    ap.add_argument("--srt-out", default="", help="可选同步导出智能断行 SRT 字幕路径")
     args = ap.parse_args()
 
     spec = json.loads(Path(args.spec).read_text(encoding="utf-8-sig"))
@@ -102,6 +134,10 @@ def main() -> int:
     out = Path(args.output)
     out.parent.mkdir(parents=True, exist_ok=True)
     out.write_text(json.dumps(tl, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    if args.srt_out:
+        sp = Path(args.srt_out)
+        sp.parent.mkdir(parents=True, exist_ok=True)
+        sp.write_text(export_srt(tl), encoding="utf-8")
     print(f"[word_lock_align] OK -> {out} | shots={tl['total_shots']} | exact={tl['exact_word_locks']} | mode={tl['sync_mode']}")
     return 0
 

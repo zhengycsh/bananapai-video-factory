@@ -1,0 +1,4 @@
+interface:
+  display_name: "9:16 2K 竖屏短视频工厂"
+  short_description: "50 张中性动效配方卡、Natural Earth 矢量地图、Whisper 词锁字幕与零嗡鸣声场质检"
+  default_prompt: "帮我用 cinema-video-factory 给这段口播规划一份 9:16 真 2K 分镜 spec，走零配额选卡、校验视频号防遮挡安全区并生成词锁时间轴与 SRT。"

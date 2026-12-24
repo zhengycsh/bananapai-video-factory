@@ -1,0 +1,1334 @@
+{
+  "schema_version": "3.0",
+  "enforce_per_episode_quota": false,
+  "default_fallback": "broll_clean",
+  "note": "50 张中性语义视觉配方卡注册表（无硬性配额，语境严配，无自然匹配一律回退 broll_clean；含 legacy_aliases 兼容 v2 分镜 spec）",
+  "card_count": 50,
+  "categories": {
+    "editorial_replica": "数据与档案拆解（7 张）",
+    "macro_3d": "3D 宏观与财经舞台（18 张）",
+    "trade_balance": "贸易与资金循环（6 张）",
+    "kinetic_motion": "动态镜头语言（10 张）",
+    "clean_editorial": "极简杂志排版（9 张）"
+  },
+  "legacy_aliases": {
+    "typewriter_opener": "sc_marker_underline_title",
+    "score_slam": "ed_giant_number_stat",
+    "broll_side_word": "broll_clean",
+    "broll_center_masked": "broll_clean",
+    "behind_person_drop": "sc_spotlight_hero_card",
+    "big_number": "macro_striped_impact_stat",
+    "odometer_counter": "macro_3d_vault_stack_bars",
+    "progress_bar_compare": "dynamic_bidding_bars",
+    "stacked_bar": "trade_stacked_bars",
+    "waterfall_delta": "trade_deficit_waterfall",
+    "compare_split": "ed_versus_split",
+    "vs_duel_card": "macro_ar_floating_versus",
+    "before_after_card": "sc_before_after_scrub",
+    "tension_balance": "macro_3d_macro_scale_balance",
+    "pressure_gauge": "ed_tension_meter",
+    "funnel_drain": "v_neck_funnel",
+    "three_step_chain": "sc_exploded_view_layers",
+    "flow_arrows": "macro_3d_isometric_flow",
+    "network_hub_simple": "network_hub",
+    "bento_checklist": "ed_checklist_steps",
+    "ranked_list": "rank_orbit_spotlight",
+    "chapter_divider": "macro_metallic_chapter_title",
+    "timeline_2track": "macro_dual_track_timeline",
+    "quote_stamp_doc": "evidence_highlight_doc",
+    "callout_highlight": "macro_evidence_highlight_clip",
+    "geo_choropleth_real": "macro_3d_geo_map_pro",
+    "podium_top3": "rank_orbit_spotlight",
+    "tracking_outro": "ed_quote_stamp"
+  },
+  "cards": [
+    {
+      "id": "dot_matrix_dissolve",
+      "category": "editorial_replica",
+      "title_zh": "点阵消散转场",
+      "desc": "千点矩阵聚拢成主体数字再随关键词散开，适合重磅并购与体量对比。",
+      "sfx": "whoosh_burst",
+      "timing_range_sec": "2.2-3.4s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "A",
+        "C"
+      ],
+      "input_props": [
+        "headline",
+        "metric",
+        "accent_color"
+      ],
+      "anti_pattern": "严禁无数字空动画",
+      "keywords": [
+        "史上最大",
+        "收购案",
+        "全现金",
+        "体量"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "rank_orbit_spotlight",
+      "category": "editorial_replica",
+      "title_zh": "轨道排名聚光",
+      "desc": "前五名节点环形排阵并逐个聚光点亮，突出头部格局。",
+      "sfx": "ui_tick",
+      "timing_range_sec": "2.6-4.0s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "best_structures": [
+        "A",
+        "D"
+      ],
+      "input_props": [
+        "items",
+        "highlight_idx"
+      ],
+      "anti_pattern": "单卡超过 6 个节点会拥挤",
+      "keywords": [
+        "五大",
+        "排名",
+        "排阵",
+        "寡头",
+        "前三"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "dynamic_bidding_bars",
+      "category": "editorial_replica",
+      "title_zh": "动态竞价柱条",
+      "desc": "多轮出价条形竞速拉升，实时显示溢价差额。",
+      "sfx": "slam_hit",
+      "timing_range_sec": "2.4-3.8s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "best_structures": [
+        "A",
+        "C"
+      ],
+      "input_props": [
+        "rounds",
+        "unit",
+        "winner"
+      ],
+      "anti_pattern": "禁止超过 5 根柱条同屏",
+      "keywords": [
+        "竞价",
+        "出价",
+        "每股",
+        "抬价"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "v_neck_funnel",
+      "category": "editorial_replica",
+      "title_zh": "颈缩漏斗损耗",
+      "desc": "从顶部大盘逐层抽干损耗，直观呈现最终剩余比例。",
+      "sfx": "whoosh_drop",
+      "timing_range_sec": "2.2-3.6s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "B",
+        "C"
+      ],
+      "input_props": [
+        "stages",
+        "ratios"
+      ],
+      "anti_pattern": "漏斗层级严禁超过 4 层",
+      "keywords": [
+        "漏斗",
+        "抽干",
+        "损耗",
+        "控制权",
+        "留存"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "split_guarantee_pills",
+      "category": "editorial_replica",
+      "title_zh": "双轨担保胶囊",
+      "desc": "左右对称拆解股权与债权/风险与收益的约束关系。",
+      "sfx": "ui_tick",
+      "timing_range_sec": "2.0-3.2s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "B",
+        "D"
+      ],
+      "input_props": [
+        "left_pill",
+        "right_pill",
+        "note"
+      ],
+      "anti_pattern": "不要堆砌大段合同条文",
+      "keywords": [
+        "债",
+        "股",
+        "抵押",
+        "连带担保",
+        "对赌"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "evidence_highlight_doc",
+      "category": "editorial_replica",
+      "title_zh": "文档实锤高亮",
+      "desc": "真实公告/研报截图底图上逐行扫过荧光高亮条。",
+      "sfx": "paper_snap",
+      "timing_range_sec": "2.2-3.6s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "A",
+        "C"
+      ],
+      "input_props": [
+        "doc_image",
+        "highlight_rect",
+        "quote"
+      ],
+      "anti_pattern": "严禁伪造未核实截图",
+      "keywords": [
+        "档案",
+        "实锤",
+        "白纸黑字",
+        "公告",
+        "财报"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "network_hub",
+      "category": "editorial_replica",
+      "title_zh": "资金汇流中枢",
+      "desc": "多方节点通过矢量连线汇聚到核心中枢节点。",
+      "sfx": "whoosh_burst",
+      "timing_range_sec": "2.5-3.8s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "C",
+        "D"
+      ],
+      "input_props": [
+        "hub_label",
+        "satellites",
+        "flow_label"
+      ],
+      "anti_pattern": "节点连线超过 8 条必须分组",
+      "keywords": [
+        "汇流",
+        "中枢",
+        "钞票",
+        "网络",
+        "集中"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "macro_3d_geo_map_pro",
+      "category": "macro_3d",
+      "title_zh": "3D 矢量世界地图",
+      "desc": "基于 Natural Earth 110m 177 国真实矢量边界的 3D 倾斜平面舞台，支持国界高亮、垂直发光柱与跨国航迹弧。",
+      "sfx": "whoosh_burst",
+      "timing_range_sec": "3.2-4.8s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "A",
+        "C",
+        "D"
+      ],
+      "input_props": [
+        "countries",
+        "arcs",
+        "pillars",
+        "cue_sec"
+      ],
+      "anti_pattern": "严禁用手绘简笔假多边形替代真实边界",
+      "keywords": [
+        "国家",
+        "央行",
+        "全球",
+        "波兰",
+        "中国",
+        "美国",
+        "航线",
+        "地缘"
+      ],
+      "flagship": true
+    },
+    {
+      "id": "macro_3d_candlestick_rollercoaster",
+      "category": "macro_3d",
+      "title_zh": "3D 行情过山车",
+      "desc": "倾斜透视价格曲线随口播节点分段绘制，配回撤红区与高点旗标。",
+      "sfx": "slam_hit",
+      "timing_range_sec": "2.8-4.5s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "best_structures": [
+        "A",
+        "C"
+      ],
+      "input_props": [
+        "series",
+        "seg_cues",
+        "peak",
+        "trough"
+      ],
+      "anti_pattern": "禁止一次性静态展示全图",
+      "keywords": [
+        "暴跌",
+        "天价",
+        "行情",
+        "股价",
+        "美元",
+        "回调",
+        "黄金",
+        "走势"
+      ],
+      "flagship": true
+    },
+    {
+      "id": "macro_3d_macro_scale_balance",
+      "category": "macro_3d",
+      "title_zh": "3D 宏观天平博弈",
+      "desc": "物理平衡梁随多空筹码上台实时倾斜，具象化两种力量拉锯。",
+      "sfx": "cinema_drop",
+      "timing_range_sec": "2.8-4.2s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "B",
+        "C"
+      ],
+      "input_props": [
+        "left_force",
+        "right_force",
+        "tilt_keyframe"
+      ],
+      "anti_pattern": "两边标签各不得超过 8 字",
+      "keywords": [
+        "短期",
+        "长期",
+        "博弈",
+        "拉锯",
+        "天平",
+        "利率",
+        "定价权"
+      ],
+      "flagship": true
+    },
+    {
+      "id": "macro_3d_vault_stack_bars",
+      "category": "macro_3d",
+      "title_zh": "3D 等轴储备堆叠柱",
+      "desc": "三面等轴金属立体柱按口播时间逐根拔起，滚动累计规模数字。",
+      "sfx": "slam_hit",
+      "timing_range_sec": "2.6-4.0s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "best_structures": [
+        "A",
+        "C",
+        "D"
+      ],
+      "input_props": [
+        "bars",
+        "unit",
+        "growth_badge"
+      ],
+      "anti_pattern": "禁止超过 5 根立体柱挤在一起",
+      "keywords": [
+        "吨",
+        "同比",
+        "净买入",
+        "储备",
+        "增持",
+        "库存",
+        "金砖"
+      ],
+      "flagship": true
+    },
+    {
+      "id": "macro_3d_tilted_spotlight",
+      "category": "macro_3d",
+      "title_zh": "3D 倾斜聚光灯卡",
+      "desc": "透视倾斜的数据面板配移动聚光区，锁定两条指标剪刀差。",
+      "sfx": "ui_tick",
+      "timing_range_sec": "2.4-3.6s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "C",
+        "D"
+      ],
+      "input_props": [
+        "series_a",
+        "series_b",
+        "gap_label"
+      ],
+      "anti_pattern": "剪刀差口径必须写明单位",
+      "keywords": [
+        "收益率",
+        "国债",
+        "剪刀差",
+        "利差"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "macro_3d_white_bar_stage",
+      "category": "macro_3d",
+      "title_zh": "纯白 3D 柱状舞台",
+      "desc": "浅白底立体柱条直观对比倍数差。",
+      "sfx": "slam_hit",
+      "timing_range_sec": "2.2-3.4s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "best_structures": [
+        "A",
+        "D"
+      ],
+      "input_props": [
+        "bars",
+        "multiplier"
+      ],
+      "anti_pattern": "禁止用暗底压脏白字",
+      "keywords": [
+        "翻倍",
+        "柱状对比",
+        "几倍"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "macro_3d_white_quadrant",
+      "category": "macro_3d",
+      "title_zh": "纯白四象限矩阵",
+      "desc": "2×2 平面分格逐格点亮，拆解四种角色或路径差异。",
+      "sfx": "ui_tick",
+      "timing_range_sec": "2.6-3.8s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "B",
+        "D"
+      ],
+      "input_props": [
+        "quadrants",
+        "active_idx"
+      ],
+      "anti_pattern": "单格标题 ≤ 6 字",
+      "keywords": [
+        "四象限",
+        "矩阵",
+        "分类",
+        "象限"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "macro_dual_track_timeline",
+      "category": "macro_3d",
+      "title_zh": "双轨对比时间轴",
+      "desc": "上下两条时间线同步向右推进，标出同一年份的关键转折。",
+      "sfx": "whoosh_burst",
+      "timing_range_sec": "2.8-4.2s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "A",
+        "C"
+      ],
+      "input_props": [
+        "track_a",
+        "track_b",
+        "milestones"
+      ],
+      "anti_pattern": "单条时间轴节点 ≤ 5 个",
+      "keywords": [
+        "双线",
+        "时间轴",
+        "四年",
+        "同时发生"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "macro_3d_isometric_flow",
+      "category": "macro_3d",
+      "title_zh": "3D 等轴流转管道",
+      "desc": "资金或数据穿过等轴节点，遇到拦截点自动分流绕道。",
+      "sfx": "whoosh_burst",
+      "timing_range_sec": "2.6-4.0s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "B",
+        "C"
+      ],
+      "input_props": [
+        "nodes",
+        "bypass_path"
+      ],
+      "anti_pattern": "禁止出现无方向箭头连线",
+      "keywords": [
+        "冻结",
+        "清算",
+        "流向",
+        "绕道",
+        "转移"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "macro_3d_chart_anchor",
+      "category": "macro_3d",
+      "title_zh": "曲线拐点锚定卡",
+      "desc": "折线急速拉升到拐点时定格放大并弹出日期批注。",
+      "sfx": "slam_hit",
+      "timing_range_sec": "2.2-3.5s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "best_structures": [
+        "A",
+        "C"
+      ],
+      "input_props": [
+        "points",
+        "anchor_idx",
+        "note"
+      ],
+      "anti_pattern": "不要在一条图上标 5 个以上锚点",
+      "keywords": [
+        "飙升",
+        "拐点",
+        "加息",
+        "利率",
+        "破纪录"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "macro_3d_dual_line_band",
+      "category": "macro_3d",
+      "title_zh": "双线高危带状图",
+      "desc": "两条走势线叠加浅色风险带，标记二次抬头区间。",
+      "sfx": "ui_tick",
+      "timing_range_sec": "2.5-3.8s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "C"
+      ],
+      "input_props": [
+        "line_a",
+        "line_b",
+        "band_range"
+      ],
+      "anti_pattern": "高危区间必须说明判定标准",
+      "keywords": [
+        "通胀",
+        "第二波",
+        "高危期",
+        "反弹"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "macro_3d_stacked_area",
+      "category": "macro_3d",
+      "title_zh": "3D 堆叠面积图",
+      "desc": "多层构成随时间起伏，突出某一部分腰斩或膨胀。",
+      "sfx": "whoosh_drop",
+      "timing_range_sec": "2.5-3.8s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "C",
+        "D"
+      ],
+      "input_props": [
+        "layers",
+        "period_labels"
+      ],
+      "anti_pattern": "超过 4 层请合并次要项",
+      "keywords": [
+        "主权基金",
+        "外汇储备",
+        "腰斩",
+        "占比"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "macro_striped_impact_stat",
+      "category": "macro_3d",
+      "title_zh": "斜纹冲击数字卡",
+      "desc": "45° 细斜纹高亮底框配合巨型滚涨数字，制造强记忆锚点。",
+      "sfx": "cinema_drop",
+      "timing_range_sec": "1.8-2.8s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "best_structures": [
+        "A",
+        "D"
+      ],
+      "input_props": [
+        "number",
+        "unit",
+        "subline"
+      ],
+      "anti_pattern": "禁止与背景同色导致低对比",
+      "keywords": [
+        "萎缩",
+        "巨额账单",
+        "蒸发",
+        "亏损"
+      ],
+      "flagship": true
+    },
+    {
+      "id": "macro_metallic_chapter_title",
+      "category": "macro_3d",
+      "title_zh": "章节硬切转场卡",
+      "desc": "干脆利落的章节序号 + 大字标题 + 细分割线，重置观众注意力。",
+      "sfx": "whoosh_burst",
+      "timing_range_sec": "1.4-2.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "best_structures": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "input_props": [
+        "chapter_num",
+        "title",
+        "subtitle"
+      ],
+      "anti_pattern": "严禁拖沓超过 2.5s",
+      "keywords": [
+        "第二幕",
+        "第三部分",
+        "章节",
+        "转折"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "macro_bento_grid",
+      "category": "macro_3d",
+      "title_zh": "便当格清单卡",
+      "desc": "2×3 非均匀清爽网格一次摊开改革清单或核心组成。",
+      "sfx": "ui_tick",
+      "timing_range_sec": "2.4-3.6s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "B",
+        "D"
+      ],
+      "input_props": [
+        "cells"
+      ],
+      "anti_pattern": "单格文字 ≤ 14 字",
+      "keywords": [
+        "改革清单",
+        "核心组成",
+        "五大支柱"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "macro_ar_floating_versus",
+      "category": "macro_3d",
+      "title_zh": "悬浮双额对决卡",
+      "desc": "左右两笔巨额数字悬浮对峙，突出量级悬殊。",
+      "sfx": "slam_hit",
+      "timing_range_sec": "2.2-3.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "best_structures": [
+        "A",
+        "C"
+      ],
+      "input_props": [
+        "left_val",
+        "right_val",
+        "winner_note"
+      ],
+      "anti_pattern": "数字必须与正文严格对账",
+      "keywords": [
+        "对决",
+        "援助",
+        "悬殊",
+        "差距"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "macro_word_clamp_stamp",
+      "category": "macro_3d",
+      "title_zh": "关键词压章卡",
+      "desc": "核心定性短词重重盖章落定，停顿半秒强化记忆。",
+      "sfx": "slam_hit",
+      "timing_range_sec": "1.5-2.4s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "best_structures": [
+        "A",
+        "C",
+        "D"
+      ],
+      "input_props": [
+        "stamp_word",
+        "context"
+      ],
+      "anti_pattern": "禁止滥用超过 2 次/期",
+      "keywords": [
+        "买单",
+        "资产",
+        "负债",
+        "真相"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "macro_evidence_highlight_clip",
+      "category": "macro_3d",
+      "title_zh": "外媒/研报摘录卡",
+      "desc": "真实媒体标题或报告切片居中呈现，附中文直译高亮。",
+      "sfx": "paper_snap",
+      "timing_range_sec": "2.2-3.6s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "A",
+        "C"
+      ],
+      "input_props": [
+        "clip_img",
+        "zh_translation",
+        "source"
+      ],
+      "anti_pattern": "必须标注出处名称与日期",
+      "keywords": [
+        "研报",
+        "报道",
+        "外媒",
+        "研究指出"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "trade_stacked_bars",
+      "category": "trade_balance",
+      "title_zh": "贸易差额堆叠柱",
+      "desc": "正负堆叠柱对比进出口规模与净差额变化。",
+      "sfx": "ui_tick",
+      "timing_range_sec": "2.4-3.8s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "C"
+      ],
+      "input_props": [
+        "exports",
+        "imports",
+        "net"
+      ],
+      "anti_pattern": "单位必须统一为同一币种",
+      "keywords": [
+        "贸易差额",
+        "顺差",
+        "堆叠柱",
+        "出口"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "trade_deficit_waterfall",
+      "category": "trade_balance",
+      "title_zh": "赤字红柱瀑布图",
+      "desc": "红色瀑布条逐年向下拉长，呈现赤字累积轨迹。",
+      "sfx": "whoosh_drop",
+      "timing_range_sec": "2.6-4.0s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "C"
+      ],
+      "input_props": [
+        "steps",
+        "total_label"
+      ],
+      "anti_pattern": "禁止混淆存量与流量",
+      "keywords": [
+        "贸易逆差",
+        "红柱瀑布",
+        "赤字扩张",
+        "赤字"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "trade_macro_formula",
+      "category": "trade_balance",
+      "title_zh": "宏观等式拆解卡",
+      "desc": "极简等式逐项亮起并配中文大白话解释（如 NX = S - I）。",
+      "sfx": "ui_tick",
+      "timing_range_sec": "2.4-3.8s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "B",
+        "C"
+      ],
+      "input_props": [
+        "terms",
+        "plain_note"
+      ],
+      "anti_pattern": "公式变量超过 4 个必须拆成两卡",
+      "keywords": [
+        "净出口",
+        "宏观公式",
+        "恒等式",
+        "S-I"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "trade_fx_matrix_title",
+      "category": "trade_balance",
+      "title_zh": "多币种矩阵标题",
+      "desc": "主要货币符号浅底网格滚动定格，引出汇率议题。",
+      "sfx": "whoosh_burst",
+      "timing_range_sec": "1.8-2.8s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "A",
+        "C"
+      ],
+      "input_props": [
+        "currencies",
+        "title"
+      ],
+      "anti_pattern": "不要喧宾夺主盖过主标题",
+      "keywords": [
+        "外汇",
+        "汇率",
+        "货币符号",
+        "贬值"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "trade_bop_three_accounts",
+      "category": "trade_balance",
+      "title_zh": "国际收支三账户",
+      "desc": "三条竖列清晰映射经常、资本与金融账户如何配平。",
+      "sfx": "ui_tick",
+      "timing_range_sec": "2.8-4.2s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "B",
+        "C"
+      ],
+      "input_props": [
+        "accounts",
+        "balance_note"
+      ],
+      "anti_pattern": "不要在同一屏展开子科目",
+      "keywords": [
+        "国际收支",
+        "经常账户",
+        "资本账户",
+        "金融账户"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "trade_iso_currency_conveyor",
+      "category": "trade_balance",
+      "title_zh": "等轴流动传送带",
+      "desc": "物品与凭证在等轴传送带上双向对流，解释货币回流循环。",
+      "sfx": "whoosh_burst",
+      "timing_range_sec": "2.8-4.2s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "B",
+        "C"
+      ],
+      "input_props": [
+        "left_flow",
+        "right_flow",
+        "loop_label"
+      ],
+      "anti_pattern": "箭头方向必须自洽",
+      "keywords": [
+        "传送带",
+        "铸币权",
+        "循环",
+        "回流"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "sc_perspective_snap",
+      "category": "kinetic_motion",
+      "title_zh": "透视快切定格",
+      "desc": "主体卡片以斜角疾速切入后弹性刹停在正中。",
+      "sfx": "whoosh_burst",
+      "timing_range_sec": "1.6-2.5s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "best_structures": [
+        "A",
+        "C"
+      ],
+      "input_props": [
+        "headline",
+        "accent_word"
+      ],
+      "anti_pattern": "避免连续 3 镜使用高速快切",
+      "keywords": [
+        "残酷真相",
+        "反转",
+        "直击"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "sc_spotlight_hero_card",
+      "category": "kinetic_motion",
+      "title_zh": "单主卡聚光聚焦",
+      "desc": "次要背景微微压暗退后，唯一核心卡片清透居中浮现。",
+      "sfx": "ui_tick",
+      "timing_range_sec": "2.0-3.2s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "B",
+        "D"
+      ],
+      "input_props": [
+        "title",
+        "body_short"
+      ],
+      "anti_pattern": "卡片文案 ≤ 22 字",
+      "keywords": [
+        "核心机制",
+        "关键逻辑",
+        "重点"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "sc_before_after_scrub",
+      "category": "kinetic_motion",
+      "title_zh": "前后刮擦对比",
+      "desc": "竖直分割线左右平滑推开，同位置揭露改前与改后差别。",
+      "sfx": "whoosh_burst",
+      "timing_range_sec": "2.2-3.6s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "A",
+        "B",
+        "D"
+      ],
+      "input_props": [
+        "before_src",
+        "after_src",
+        "labels"
+      ],
+      "anti_pattern": "两张图宽高比必须完全一致",
+      "keywords": [
+        "你以为",
+        "底层逻辑",
+        "改造前后",
+        "对比"
+      ],
+      "flagship": true
+    },
+    {
+      "id": "sc_axis_rescale_shock",
+      "category": "kinetic_motion",
+      "title_zh": "破轴放大冲击",
+      "desc": "坐标轴突然拉高 10 倍，把原本平缓的小波动还原为真实悬殊。",
+      "sfx": "cinema_drop",
+      "timing_range_sec": "2.4-3.6s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "best_structures": [
+        "A",
+        "C"
+      ],
+      "input_props": [
+        "old_max",
+        "new_max",
+        "data"
+      ],
+      "anti_pattern": "坐标刻度变化须清晰可见",
+      "keywords": [
+        "十倍",
+        "百倍",
+        "破轴",
+        "量级"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "sc_card_stack_fan",
+      "category": "kinetic_motion",
+      "title_zh": "扇形展开三张牌",
+      "desc": "叠放的三张卡片如扑克般错落扇形摊开，引出三个核心维度。",
+      "sfx": "paper_snap",
+      "timing_range_sec": "2.0-3.2s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "B",
+        "D"
+      ],
+      "input_props": [
+        "cards"
+      ],
+      "anti_pattern": "最多摊开 4 张，防边缘遮挡",
+      "keywords": [
+        "三张底牌",
+        "三步",
+        "三个原因"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "sc_exploded_view_layers",
+      "category": "kinetic_motion",
+      "title_zh": "三层爆炸拆解图",
+      "desc": "把复杂系统纵向拉开成表层、中层、底层三片透视层。",
+      "sfx": "whoosh_burst",
+      "timing_range_sec": "2.6-4.0s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "B",
+        "C"
+      ],
+      "input_props": [
+        "layers"
+      ],
+      "anti_pattern": "每层只放一个短词和一句话",
+      "keywords": [
+        "表层",
+        "中层",
+        "底层",
+        "架构",
+        "分层"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "sc_freeze_orbit_detail",
+      "category": "kinetic_motion",
+      "title_zh": "时间定格局部放大",
+      "desc": "画面冻结瞬间弹出圆形放大镜，锁定易忽略的细节。",
+      "sfx": "ui_tick",
+      "timing_range_sec": "2.0-3.2s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "A",
+        "C"
+      ],
+      "input_props": [
+        "src",
+        "focus_xy",
+        "note"
+      ],
+      "anti_pattern": "放大区不能落进视频号右侧遮挡区",
+      "keywords": [
+        "定格",
+        "细节",
+        "边际",
+        "隐藏"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "sc_bezier_converge_merge",
+      "category": "kinetic_motion",
+      "title_zh": "多因贝塞尔汇聚",
+      "desc": "左侧三条曲线收束合流为右侧单一结论节点。",
+      "sfx": "whoosh_burst",
+      "timing_range_sec": "2.2-3.4s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "C",
+        "D"
+      ],
+      "input_props": [
+        "sources",
+        "outcome"
+      ],
+      "anti_pattern": "入口分支控制在 2–4 条",
+      "keywords": [
+        "多因归一",
+        "合力",
+        "汇聚",
+        "共同作用"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "sc_marker_underline_title",
+      "category": "kinetic_motion",
+      "title_zh": "马克笔划重点标题",
+      "desc": "大白底标题文字出现后，一道手绘感下划线顺势扫过关键短语。",
+      "sfx": "paper_snap",
+      "timing_range_sec": "1.6-2.6s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "A",
+        "B",
+        "D"
+      ],
+      "input_props": [
+        "title",
+        "highlight_span"
+      ],
+      "anti_pattern": "划线部分不超过 6 个字",
+      "keywords": [
+        "划重点",
+        "永远不要",
+        "记住这句"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "sc_text_column_converge",
+      "category": "kinetic_motion",
+      "title_zh": "双栏文字收束",
+      "desc": "左右两栏观点向中间靠拢合并成一句共识金句。",
+      "sfx": "ui_tick",
+      "timing_range_sec": "2.2-3.4s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "C",
+        "D"
+      ],
+      "input_props": [
+        "left_txt",
+        "right_txt",
+        "consensus"
+      ],
+      "anti_pattern": "总字数控制在 30 字以内",
+      "keywords": [
+        "双向",
+        "收束共识",
+        "共同结论"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "ed_giant_number_stat",
+      "category": "clean_editorial",
+      "title_zh": "巨幅数字反差卡",
+      "desc": "极简白底居中大号等宽数字配一行短解释，1 秒抓眼球。",
+      "sfx": "cinema_drop",
+      "timing_range_sec": "1.6-2.6s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "best_structures": [
+        "A",
+        "C",
+        "D"
+      ],
+      "input_props": [
+        "number",
+        "caption"
+      ],
+      "anti_pattern": "严禁放超过 2 组不相干数字",
+      "keywords": [
+        "63%",
+        "400美元",
+        "平均",
+        "统计"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "ed_versus_split",
+      "category": "clean_editorial",
+      "title_zh": "双阵营竖屏切分",
+      "desc": "上下或左右干净分栏对比两类人群或决策习惯。",
+      "sfx": "slam_hit",
+      "timing_range_sec": "2.2-3.4s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "A",
+        "B",
+        "D"
+      ],
+      "input_props": [
+        "side_a",
+        "side_b"
+      ],
+      "anti_pattern": "每侧最多 3 行短句",
+      "keywords": [
+        "打工人",
+        "富人",
+        "普通人",
+        "高手"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "ed_concept_glossary",
+      "category": "clean_editorial",
+      "title_zh": "大白话名词卡",
+      "desc": "左边小字专业词，右边一行日常比喻释义。",
+      "sfx": "paper_snap",
+      "timing_range_sec": "2.0-3.2s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "B"
+      ],
+      "input_props": [
+        "term",
+        "plain_meaning"
+      ],
+      "anti_pattern": "解释严禁用另一个术语套娃",
+      "keywords": [
+        "定义",
+        "什么是",
+        "说白了"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "ed_quote_stamp",
+      "category": "clean_editorial",
+      "title_zh": "金句引语印章卡",
+      "desc": "留白充足的衬线引语配合左下角出处与红色印章。",
+      "sfx": "paper_snap",
+      "timing_range_sec": "2.2-3.4s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "A",
+        "D"
+      ],
+      "input_props": [
+        "quote",
+        "author"
+      ],
+      "anti_pattern": "引语必须真实可核查出处",
+      "keywords": [
+        "说过",
+        "名言",
+        "原话",
+        "金句"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "ed_checklist_steps",
+      "category": "clean_editorial",
+      "title_zh": "极简勾选清单卡",
+      "desc": "逐条打勾显示 3 条睡前可执行的行动动作。",
+      "sfx": "ui_tick",
+      "timing_range_sec": "2.4-3.6s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "B",
+        "D"
+      ],
+      "input_props": [
+        "items"
+      ],
+      "anti_pattern": "严禁超过 4 条清单项",
+      "keywords": [
+        "三条动作",
+        "行动清单",
+        "检查表"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "ed_tension_meter",
+      "category": "clean_editorial",
+      "title_zh": "张力警戒仪表条",
+      "desc": "水平滑动指针逼近红线区，把抽象风险具象成读数。",
+      "sfx": "whoosh_drop",
+      "timing_range_sec": "2.0-3.2s",
+      "easing": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "best_structures": [
+        "C"
+      ],
+      "input_props": [
+        "value",
+        "threshold",
+        "label"
+      ],
+      "anti_pattern": "警戒值必须标注参照基准",
+      "keywords": [
+        "红线",
+        "警戒",
+        "杠杆率",
+        "风险"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "ed_sticky_note_pair",
+      "category": "clean_editorial",
+      "title_zh": "双便签误区对折",
+      "desc": "两张清爽便签并列，划掉大众误区，亮出底层算法。",
+      "sfx": "paper_snap",
+      "timing_range_sec": "2.2-3.2s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "B",
+        "D"
+      ],
+      "input_props": [
+        "myth",
+        "truth"
+      ],
+      "anti_pattern": "字体大小保持 ≥ 32px（2K 等比）",
+      "keywords": [
+        "大众误区",
+        "底层算法",
+        "便签",
+        "别再"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "ed_morph_badge_spotlight",
+      "category": "clean_editorial",
+      "title_zh": "标签蜕变聚焦卡",
+      "desc": "旧视角标签原地翻面变为新视角标签。",
+      "sfx": "ui_tick",
+      "timing_range_sec": "1.8-2.8s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "A",
+        "D"
+      ],
+      "input_props": [
+        "old_badge",
+        "new_badge"
+      ],
+      "anti_pattern": "标签词长 ≤ 5 字",
+      "keywords": [
+        "旧视角",
+        "新视角",
+        "顺周期",
+        "逆周期"
+      ],
+      "flagship": false
+    },
+    {
+      "id": "ed_scenic_paper_chapter",
+      "category": "clean_editorial",
+      "title_zh": "纸感留白章节卡",
+      "desc": "浅米纸底大留白配合细红横杠，适合舒缓转折收口。",
+      "sfx": "paper_snap",
+      "timing_range_sec": "1.5-2.4s",
+      "easing": "cubic-bezier(0.22, 1, 0.36, 1)",
+      "best_structures": [
+        "B",
+        "D"
+      ],
+      "input_props": [
+        "num",
+        "title"
+      ],
+      "anti_pattern": "不用于快节奏爆点开场",
+      "keywords": [
+        "三步破局",
+        "收尾",
+        "尾声"
+      ],
+      "flagship": false
+    }
+  ]
+}

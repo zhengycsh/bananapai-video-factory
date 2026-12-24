@@ -9,7 +9,7 @@ import json
 from pathlib import Path
 from typing import List, Tuple
 
-BANNED_TOKENS = ["cinetic", "sfx_xiaolin_uvr", "video-talkcraft", "onetake", "edge-tts", "make_harmonic_bed"]
+BANNED_TOKENS = ["cinetic", "sfx_xiaolin_uvr", "video-talkcraft", "onetake", "edge-tts", "make_harmonic_bed"]  # license-banlist
 
 
 def validate_spec(spec: dict, catalog_ids: set) -> Tuple[List[str], List[str]]:
