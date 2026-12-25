@@ -1,0 +1,14 @@
+{
+  "policy": "MIT/Apache-2.0 source-level integration; original LICENSE texts preserved verbatim",
+  "sources": [
+    {
+      "slug": "video-shotcraft",
+      "repo": "https://github.com/Vincentwei1021/video-shotcraft",
+      "spdx": "Apache-2.0",
+      "commit_sha": "ab34074c46f78e9bce3ea8455203d5c684f136eb",
+      "license_file": "upstream/video-shotcraft/LICENSE",
+      "imported_scope": "jianying-export/ (Windows/Mac JianYing draft exporter), demos/_fixtures/ (Remotion TSX fixtures), references/ (shot specs, aesthetic rules, beat sync, sfx sourcing, final review)",
+      "modifications": "Excluded 27.66 MB bundled MP3 audio assets and raster textures; paired with our 9:16 2K WeChat Channels safe-zone, 50 neutral recipe cards, Natural Earth 110m PD map, editing rhythm audit, and clean-audio QA gate."
+    }
+  ]
+}

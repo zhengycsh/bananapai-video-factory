@@ -3,7 +3,7 @@
 </p>
 
 <p align="center">
-  <a href="./CHANGELOG.md"><img alt="Release" src="https://img.shields.io/badge/release-v4.0.0-DC2626?style=flat-square"></a>
+  <a href="./CHANGELOG.md"><img alt="Release" src="https://img.shields.io/badge/release-v5.0.0-DC2626?style=flat-square"></a>
   <a href="./LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/license-MIT-111827?style=flat-square"></a>
   <a href="https://agentskills.io"><img alt="Agent Skills" src="https://img.shields.io/badge/Agent_Skills-standard-4B5563?style=flat-square"></a>
   <img alt="Cards" src="https://img.shields.io/badge/recipe_cards-50-374151?style=flat-square">
@@ -106,6 +106,12 @@ python -m unittest discover -s tests -v
 如果你同时需要人类口播提词器，仓库内附带一份纯净单文件模板 [`templates/teleprompter_export.html`](./templates/teleprompter_export.html)（支持镜像翻转、调字号和速度）。
 
 </details>
+
+## 已合法整合的上游源码（Apache-2.0）
+
+| 上游仓库 | 协议 / Commit | 本仓保留路径 | 改动说明 |
+| :--- | :--- | :--- | :--- |
+| [Vincentwei1021/video-shotcraft](https://github.com/Vincentwei1021/video-shotcraft) | `Apache-2.0` · `ab34074c46` | `upstream/video-shotcraft/`（`jianying-export/`、`demos/_fixtures/`、`references/`，完整保留 `LICENSE`） | 移除 27.66 MB 随仓 MP3 音频与 `workbench.md`，叠加本仓 `9:16` 2K 视频号安全区、50 卡路由、Natural Earth 110m 真实地图、节奏审计与净声质检；详见 `upstream/UPSTREAM_MANIFEST.json` |
 
 ## 常见问题与边界
 
