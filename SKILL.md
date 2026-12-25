@@ -1,6 +1,6 @@
 ---
 name: cinema-video-factory
-description: 面向知识、科技与商业拆解的 9:16 竖屏真 2K（1440×2560）短视频分镜、动效配方卡与纯净声场质检 Skill（v3.0）。内置 50 张中性语义配方卡与零配额上下文路由器、Natural Earth 110m 公共领域 3D 矢量世界地图、8 枚纯数学瞬态 SFX 与 Freesound CC0 零密钥检索器、Whisper 词锁时间轴与智能断行 SRT 导出、视频号防遮挡安全区校验、FFmpeg 黑帧/响度质检闸门与协议自检闸门。不用于横屏 16:9 或生成未经核实的伪地图。
+description: 面向知识、科技与商业拆解的 9:16 竖屏真 2K（1440×2560）短视频分镜、动效配方卡与纯净声场质检 Skill（v4.0）。内置 50 张中性语义配方卡与零配额上下文路由器、Natural Earth 110m 公共领域 3D 矢量世界地图、8 枚纯数学瞬态 SFX 与 Freesound CC0 零密钥检索器、Whisper 词锁时间轴与智能断行 SRT 导出、视频号防遮挡安全区校验、FFmpeg 黑帧/响度质检闸门与协议自检闸门。不用于横屏 16:9 或生成未经核实的伪地图。
 ---
 
 # cinema-video-factory
@@ -9,7 +9,7 @@ description: 面向知识、科技与商业拆解的 9:16 竖屏真 2K（1440×2
 
 ## 开工先过 6 条导演闸门
 
-详见 `references/director_gate.md`：只做 `9:16` 竖屏、第 0 帧即封面、守住微信视频号防遮挡安全区（`152 / 1515 / 930px`）、零硬性配额（无自然匹配回退 `broll_clean`）、零连续正弦嗡嗡底噪、交付前必过 `gate_licenses.py` 和 `video_qa_gate.py`。
+详见 `references/director_gate.md` 与剪辑节奏留存规范 `references/editing_rhythm.md`：只做 `9:16` 竖屏、第 0 帧即封面、守住微信视频号防遮挡安全区（`152 / 1515 / 930px`）、零硬性配额（无自然匹配回退 `broll_clean`）、零连续正弦嗡嗡底噪、交付前必过 `gate_licenses.py` 和 `video_qa_gate.py`。
 
 ## 分类镜头规格（按需只读命中的一份）
 

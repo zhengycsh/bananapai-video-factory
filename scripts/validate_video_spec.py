@@ -77,6 +77,18 @@ def validate_spec(spec: dict, catalog_ids: set) -> Tuple[List[str], List[str]]:
         elif cue not in nar:
             errors.append(f"[{sid}] cue_keyword「{cue}」未出现在当句 narration 中（违背 1:1 词锁铁律）")
 
+    if prev_len := len(segs):
+        avg_dur = sum(float(s.get("duration_sec") or 0) for s in segs) / prev_len
+        types = [str(s.get("card_type") or "") for s in segs]
+        for i in range(len(types) - 2):
+            if types[i] and types[i] == types[i + 1] == types[i + 2]:
+                warnings.append(f"[节奏] 连续 3 镜重复使用同一种卡片「{types[i]}」，建议穿插实拍或换卡型呼吸")
+                break
+        if float(segs[0].get("duration_sec") or 0) > 2.8:
+            warnings.append(f"[钩子] 首镜时长 {segs[0].get('duration_sec')}s 偏长（建议 ≤2.6s 快速抛反差）")
+        if avg_dur > 3.8:
+            warnings.append(f"[留存] 平均镜长 {avg_dur:.2f}s 偏慢（建议 2.0–3.2s 刷新一次信息）")
+
     return errors, warnings
 
 
