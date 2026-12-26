@@ -22,7 +22,10 @@ description: 面向知识、科技与商业拆解的 9:16 竖屏真 2K（1440×2
 
 ## 标准流水线
 
-1. **语境选卡（零配额）**：`python scripts/card_router.py --file script.txt`
+1. **双段式导演选卡（严禁只靠关键词盲切）**：
+   - 先由 **Agent 通读完整口播稿**，按视觉隐喻吻合度与情绪起伏选卡（前 3 秒强钩子、核心数据/反转上 3D 旗舰卡、平铺叙述回退 `broll_clean`），在 `topic_spec.json` 每幕写明 `card_id` + `reason`（选卡理由）；
+   - 需要候选提示时可跑 `python scripts/card_router.py --file script.txt --json`（仅作参考）；
+   - 拍板后必须过冷却期与存在性硬校验：`python scripts/card_router.py --validate-spec topic_spec.json --cooldown 3`
 2. **校验分镜与安全区**：`python scripts/validate_video_spec.py assets/topic_spec.example.json`
 3. **词锁时间轴 + SRT 字幕**：`python scripts/word_lock_align.py assets/topic_spec.example.json --timestamps assets/sample_whisper_words.json -o out/timeline.json --srt-out out/captions.srt`
 4. **合成干净瞬态 SFX（或检索 CC0）**：`python scripts/gen_transient_sfx.py --out-dir out/sfx` ／ `python scripts/sfx_source.py whoosh --offline-sample`
