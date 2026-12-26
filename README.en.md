@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="./docs/readme-cover.svg" alt="9:16 2K Vertical Short-Video Factory" width="100%">
+  <img src="./docs/readme-cover.png" alt="9:16 2K Vertical Short-Video Factory" width="100%">
 </p>
 
 <p align="center">
